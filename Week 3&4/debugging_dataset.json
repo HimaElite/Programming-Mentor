@@ -1,0 +1,993 @@
+[
+  {
+    "case_id": "DD001",
+    "problem_type": "syntax",
+    "difficulty": "beginner",
+    "title": "Missing Colon in If Statement",
+    "student_code": "x = 10\nif x > 5\n    print('Greater')",
+    "observed_result": "SyntaxError: expected ':'",
+    "expected_behavior": "Print 'Greater' if x is strictly greater than 5.",
+    "root_cause": "The if-statement header is missing a terminating colon ':' before the indented block.",
+    "hypotheses": [
+      "Missing colon at the end of the if statement header.",
+      "Incorrect indentation on the print line.",
+      "Variable x is not initialized properly."
+    ],
+    "diagnostic_probe": "Check line 2 at the end of the condition 'if x > 5'.",
+    "progressive_hints": [
+      "Look closely at the end of line 2 where the condition is declared.",
+      "In Python, compound statements like 'if', 'for', and 'while' must end with a colon.",
+      "Add a colon ':' at the end of line 2: 'if x > 5:'."
+    ],
+    "reference_fix": "x = 10\nif x > 5:\n    print('Greater')",
+    "validation_test": "assert compile(\"x = 10\\nif x > 5:\\n    print('Greater')\", '<string>', 'exec')",
+    "validation_notes": "Confirmed SyntaxError on original code and valid compilation on reference fix."
+  },
+  {
+    "case_id": "DD002",
+    "problem_type": "syntax",
+    "difficulty": "beginner",
+    "title": "Unmatched Parentheses in Function Call",
+    "student_code": "print(sum([1, 2, 3]",
+    "observed_result": "SyntaxError: unexpected EOF while parsing",
+    "expected_behavior": "Print the sum of list [1, 2, 3].",
+    "root_cause": "The print function call is missing a closing closing parenthesis ')'.",
+    "hypotheses": [
+      "Unmatched closing parenthesis for print function call.",
+      "Invalid list syntax inside sum.",
+      "The sum function requires string arguments."
+    ],
+    "diagnostic_probe": "Count opening '(' vs closing ')' parentheses on line 1.",
+    "progressive_hints": [
+      "Count how many open parentheses '(' you have versus closing parentheses ')'.",
+      "Every open parenthesis '(' must have a corresponding closing parenthesis ')'.",
+      "Add a closing parenthesis ')' at the end of line 1."
+    ],
+    "reference_fix": "print(sum([1, 2, 3]))",
+    "validation_test": "assert compile(\"print(sum([1, 2, 3]))\", '<string>', 'exec')",
+    "validation_notes": "Original raises SyntaxError; reference fix parses cleanly."
+  },
+  {
+    "case_id": "DD003",
+    "problem_type": "syntax",
+    "difficulty": "beginner",
+    "title": "Incorrect Indentation in Function Body",
+    "student_code": "def greet(name):\nprint('Hello ' + name)",
+    "observed_result": "IndentationError: expected an indented block after function definition on line 1",
+    "expected_behavior": "Define a function greet that prints a greeting message.",
+    "root_cause": "The statement body inside function greet is not indented.",
+    "hypotheses": [
+      "The code inside the function body is not indented.",
+      "The function definition syntax is completely wrong.",
+      "String concatenation with + is invalid in Python."
+    ],
+    "diagnostic_probe": "Check the indentation level of line 2 directly below the function header.",
+    "progressive_hints": [
+      "Python uses indentation to delimit code blocks.",
+      "Statements inside a function body must be indented (usually 4 spaces).",
+      "Indent line 2 by 4 spaces: '    print(\"Hello \" + name)'."
+    ],
+    "reference_fix": "def greet(name):\n    print('Hello ' + name)",
+    "validation_test": "assert compile(\"def greet(name):\\n    print('Hello ' + name)\", '<string>', 'exec')",
+    "validation_notes": "Original raises IndentationError; reference fix parses successfully."
+  },
+  {
+    "case_id": "DD004",
+    "problem_type": "syntax",
+    "difficulty": "intermediate",
+    "title": "Single Equals in Conditional Statement",
+    "student_code": "age = 20\nif age = 20:\n    print('Adult')",
+    "observed_result": "SyntaxError: invalid syntax",
+    "expected_behavior": "Check if age equals 20 and print 'Adult'.",
+    "root_cause": "Using single assignment operator '=' instead of equality comparison operator '==' inside if condition.",
+    "hypotheses": [
+      "Using assignment operator '=' instead of comparison operator '=='.",
+      "Variable age must be declared as a string.",
+      "Missing quotation marks around 20."
+    ],
+    "diagnostic_probe": "Examine the comparison operator inside the if condition on line 2.",
+    "progressive_hints": [
+      "Recall the difference between assigning a value and checking equality.",
+      "Single '=' assigns a value, while double '==' checks equality.",
+      "Change '=' to '==' on line 2: 'if age == 20:'."
+    ],
+    "reference_fix": "age = 20\nif age == 20:\n    print('Adult')",
+    "validation_test": "assert compile(\"age = 20\\nif age == 20:\\n    print('Adult')\", '<string>', 'exec')",
+    "validation_notes": "Original code raises SyntaxError; fixed code parses properly."
+  },
+  {
+    "case_id": "DD005",
+    "problem_type": "syntax",
+    "difficulty": "beginner",
+    "title": "Unterminated String Literal",
+    "student_code": "msg = 'Hello World\nprint(msg)",
+    "observed_result": "SyntaxError: unterminated string literal (detected at line 1)",
+    "expected_behavior": "Assign 'Hello World' to msg and print it.",
+    "root_cause": "The string literal on line 1 is missing a closing single quote mark.",
+    "hypotheses": [
+      "String literal is not closed with a matching quote mark.",
+      "Variable msg is a reserved keyword in Python.",
+      "The print statement cannot take variable arguments."
+    ],
+    "diagnostic_probe": "Look at line 1 and locate the opening quote before Hello.",
+    "progressive_hints": [
+      "Check if every opening quote mark has a matching closing quote on the same line.",
+      "Strings starting with a single quote must end with a single quote on the same line.",
+      "Add a single quote at the end of line 1: msg = 'Hello World'."
+    ],
+    "reference_fix": "msg = 'Hello World'\nprint(msg)",
+    "validation_test": "assert compile(\"msg = 'Hello World'\\nprint(msg)\", '<string>', 'exec')",
+    "validation_notes": "Original raises SyntaxError; reference fix parses successfully."
+  },
+  {
+    "case_id": "DD006",
+    "problem_type": "syntax",
+    "difficulty": "intermediate",
+    "title": "Invalid Keyword Usage in Variable Assignment",
+    "student_code": "class = 'Computer Science'\nprint(class)",
+    "observed_result": "SyntaxError: invalid syntax",
+    "expected_behavior": "Store course name 'Computer Science' in a variable and display it.",
+    "root_cause": "The word 'class' is a reserved keyword in Python and cannot be used as a variable name.",
+    "hypotheses": [
+      "Using a Python reserved keyword ('class') as a variable name.",
+      "String assignment requires double quotes only.",
+      "The print function cannot output text variables."
+    ],
+    "diagnostic_probe": "Check if the variable name chosen is a Python reserved keyword.",
+    "progressive_hints": [
+      "Certain words like 'class', 'def', 'if', and 'for' are reserved keywords in Python.",
+      "Reserved keywords cannot be used as variable names.",
+      "Rename the variable to something else, like 'course_class' or 'class_name'."
+    ],
+    "reference_fix": "course_class = 'Computer Science'\nprint(course_class)",
+    "validation_test": "assert compile(\"course_class = 'Computer Science'\\nprint(course_class)\", '<string>', 'exec')",
+    "validation_notes": "Original raises SyntaxError; fixed code parses clean."
+  },
+  {
+    "case_id": "DD007",
+    "problem_type": "syntax",
+    "difficulty": "beginner",
+    "title": "Missing Comma in List Literal",
+    "student_code": "numbers = [1 2 3 4]\nprint(numbers)",
+    "observed_result": "SyntaxError: invalid syntax",
+    "expected_behavior": "Define a list of numbers from 1 to 4 and print it.",
+    "root_cause": "Elements in the list literal are separated by spaces instead of commas.",
+    "hypotheses": [
+      "List elements must be separated by commas.",
+      "Brackets [] are invalid for list initialization.",
+      "Numbers inside lists must be wrapped in quotes."
+    ],
+    "diagnostic_probe": "Inspect the separation between elements inside the square brackets on line 1.",
+    "progressive_hints": [
+      "Look at how individual items in a list are separated in Python.",
+      "Elements inside a list literal must be separated by commas.",
+      "Insert commas between numbers: [1, 2, 3, 4]."
+    ],
+    "reference_fix": "numbers = [1, 2, 3, 4]\nprint(numbers)",
+    "validation_test": "assert compile(\"numbers = [1, 2, 3, 4]\\nprint(numbers)\", '<string>', 'exec')",
+    "validation_notes": "Original code fails parsing; reference fix parses."
+  },
+  {
+    "case_id": "DD008",
+    "problem_type": "syntax",
+    "difficulty": "intermediate",
+    "title": "Misplaced Else Clause Syntax",
+    "student_code": "x = 5\nif x > 10:\n    print('High')\nelse\n    print('Low')",
+    "observed_result": "SyntaxError: expected ':'",
+    "expected_behavior": "Print 'High' if x > 10, otherwise print 'Low'.",
+    "root_cause": "The 'else' keyword line is missing a trailing colon.",
+    "hypotheses": [
+      "The 'else' keyword must be followed by a colon.",
+      "The 'if' condition is evaluated incorrectly.",
+      "Indentation under 'else' is invalid."
+    ],
+    "diagnostic_probe": "Check line 4 after the word 'else'.",
+    "progressive_hints": [
+      "Clause headers such as 'if', 'elif', and 'else' require a colon at the end.",
+      "Check line 4 for missing punctuation.",
+      "Add a colon after else on line 4: 'else:'."
+    ],
+    "reference_fix": "x = 5\nif x > 10:\n    print('High')\nelse:\n    print('Low')",
+    "validation_test": "assert compile(\"x = 5\\nif x > 10:\\n    print('High')\\nelse:\\n    print('Low')\", '<string>', 'exec')",
+    "validation_notes": "Original raises SyntaxError; fixed code parses."
+  },
+  {
+    "case_id": "DD009",
+    "problem_type": "syntax",
+    "difficulty": "beginner",
+    "title": "Mixing Tabs and Spaces in Indentation",
+    "student_code": "def calc(a, b):\n\tval = a + b\n    return val",
+    "observed_result": "TabError: inconsistent use of tabs and spaces in indentation",
+    "expected_behavior": "Return the sum of a and b inside function calc.",
+    "root_cause": "Line 2 uses a tab character for indentation while line 3 uses 4 spaces.",
+    "hypotheses": [
+      "Inconsistent mixing of tab characters and space characters for indentation.",
+      "Variable val is defined out of scope.",
+      "Function calc must explicitly state argument types."
+    ],
+    "diagnostic_probe": "Check hidden white-space characters (tabs vs spaces) in lines 2 and 3.",
+    "progressive_hints": [
+      "Python 3 forbids mixing tabs and spaces for indentation in the same block.",
+      "Make sure all lines in the block use either only spaces or only tabs.",
+      "Convert the tab on line 2 to 4 spaces."
+    ],
+    "reference_fix": "def calc(a, b):\n    val = a + b\n    return val",
+    "validation_test": "assert compile(\"def calc(a, b):\\n    val = a + b\\n    return val\", '<string>', 'exec')",
+    "validation_notes": "Original code triggers TabError; reference fix parses."
+  },
+  {
+    "case_id": "DD010",
+    "problem_type": "syntax",
+    "difficulty": "intermediate",
+    "title": "Invalid F-String Expression Syntax",
+    "student_code": "val = 42\nprint(f'The answer is {val!}')",
+    "observed_result": "SyntaxError: f-string: invalid conversion character",
+    "expected_behavior": "Print an f-string displaying variable val.",
+    "root_cause": "Exclamation mark inside f-string expression `{val!}` is invalid conversion specifier syntax.",
+    "hypotheses": [
+      "Invalid syntax inside f-string expression braces.",
+      "F-strings cannot print integer variables.",
+      "Missing closing single quote on print statement."
+    ],
+    "diagnostic_probe": "Examine the expression inside the curly braces `{val!}` on line 2.",
+    "progressive_hints": [
+      "Inside f-string braces `{}` only valid Python expressions or supported conversion flags (!r, !s, !a) are allowed.",
+      "An isolated exclamation mark `!` is invalid.",
+      "Remove `!` or use `{val}` directly."
+    ],
+    "reference_fix": "val = 42\nprint(f'The answer is {val}')",
+    "validation_test": "assert compile(\"val = 42\\nprint(f'The answer is {val}')\", '<string>', 'exec')",
+    "validation_notes": "Original raises SyntaxError; fixed code parses cleanly."
+  },
+  {
+    "case_id": "DD011",
+    "problem_type": "runtime",
+    "difficulty": "beginner",
+    "title": "Index Error in List Access",
+    "student_code": "items = ['apple', 'banana', 'cherry']\nprint(items[3])",
+    "observed_result": "IndexError: list index out of range",
+    "expected_behavior": "Print the third item ('cherry') from the list.",
+    "root_cause": "Python lists use 0-based indexing; valid indices for a 3-item list are 0, 1, and 2.",
+    "hypotheses": [
+      "List index is out of range because Python uses zero-based indexing.",
+      "The items variable is not a valid list.",
+      "Strings in items cannot be accessed by integer index."
+    ],
+    "diagnostic_probe": "Run `print(len(items))` to check the total number of items and valid index range.",
+    "progressive_hints": [
+      "In Python, counting indices starts at 0, not 1.",
+      "For a list of length 3, valid indices are 0, 1, and 2.",
+      "To access the 3rd item, use index 2: `items[2]`."
+    ],
+    "reference_fix": "items = ['apple', 'banana', 'cherry']\nprint(items[2])",
+    "validation_test": "items = ['apple', 'banana', 'cherry']; assert items[2] == 'cherry'",
+    "validation_notes": "Original code raises IndexError; fixed code accesses index 2 correctly."
+  },
+  {
+    "case_id": "DD012",
+    "problem_type": "runtime",
+    "difficulty": "beginner",
+    "title": "Type Error Concatenating String and Integer",
+    "student_code": "age = 20\nmsg = 'I am ' + age + ' years old'\nprint(msg)",
+    "observed_result": "TypeError: can only concatenate str (not \"int\") to str",
+    "expected_behavior": "Concatenate age integer into text message and print it.",
+    "root_cause": "Cannot concatenate `str` and `int` directly using `+` operator without conversion.",
+    "hypotheses": [
+      "Cannot concatenate an integer directly to a string using '+'.",
+      "Variable age is undefined.",
+      "The print function does not accept concatenated strings."
+    ],
+    "diagnostic_probe": "Check data types using `print(type(age))`.",
+    "progressive_hints": [
+      "The '+' operator behaves differently for numbers (addition) and strings (concatenation).",
+      "To combine an integer with a string using '+', convert the integer to a string first.",
+      "Use `str(age)` or an f-string: `f'I am {age} years old'`."
+    ],
+    "reference_fix": "age = 20\nmsg = 'I am ' + str(age) + ' years old'\nprint(msg)",
+    "validation_test": "age = 20; msg = 'I am ' + str(age) + ' years old'; assert msg == 'I am 20 years old'",
+    "validation_notes": "Original code raises TypeError; fixed code produces expected string."
+  },
+  {
+    "case_id": "DD013",
+    "problem_type": "runtime",
+    "difficulty": "beginner",
+    "title": "Key Error in Dictionary Lookup",
+    "student_code": "student = {'name': 'Alice', 'grade': 'A'}\nprint(student['age'])",
+    "observed_result": "KeyError: 'age'",
+    "expected_behavior": "Access student details from dictionary.",
+    "root_cause": "Key 'age' does not exist in dictionary `student`.",
+    "hypotheses": [
+      "Key 'age' does not exist in the dictionary.",
+      "Dictionary keys must be integers.",
+      "The student variable is a list, not a dictionary."
+    ],
+    "diagnostic_probe": "Run `print(student.keys())` to see all available keys.",
+    "progressive_hints": [
+      "A KeyError occurs when trying to access a dictionary key that hasn't been defined.",
+      "Check the exact dictionary keys defined on line 1.",
+      "Use an existing key or use `.get('age', 'N/A')`."
+    ],
+    "reference_fix": "student = {'name': 'Alice', 'grade': 'A'}\nprint(student.get('age', 'N/A'))",
+    "validation_test": "student = {'name': 'Alice', 'grade': 'A'}; assert student.get('age', 'N/A') == 'N/A'",
+    "validation_notes": "Original code raises KeyError; fixed code uses dictionary method safely."
+  },
+  {
+    "case_id": "DD014",
+    "problem_type": "runtime",
+    "difficulty": "intermediate",
+    "title": "Zero Division Error in Average Calculation",
+    "student_code": "scores = []\navg = sum(scores) / len(scores)\nprint(avg)",
+    "observed_result": "ZeroDivisionError: division by zero",
+    "expected_behavior": "Calculate average score for a list of scores.",
+    "root_cause": "Length of empty list `scores` is 0, leading to division by zero.",
+    "hypotheses": [
+      "Division by zero because list scores is empty (len is 0).",
+      "Function sum() cannot be called on empty lists.",
+      "Variable avg is reserved keyword."
+    ],
+    "diagnostic_probe": "Check `print(len(scores))` before dividing.",
+    "progressive_hints": [
+      "Division by zero is mathematically undefined and raises ZeroDivisionError in Python.",
+      "Before dividing by `len(scores)`, check if the list is empty.",
+      "Add an `if scores:` check before calculating average."
+    ],
+    "reference_fix": "scores = []\nif scores:\n    avg = sum(scores) / len(scores)\nelse:\n    avg = 0.0\nprint(avg)",
+    "validation_test": "scores = []; avg = sum(scores) / len(scores) if scores else 0.0; assert avg == 0.0",
+    "validation_notes": "Original code raises ZeroDivisionError; fixed code guards against empty list."
+  },
+  {
+    "case_id": "DD015",
+    "problem_type": "runtime",
+    "difficulty": "beginner",
+    "title": "Name Error Using Unassigned Variable",
+    "student_code": "total = count + 5\nprint(total)",
+    "observed_result": "NameError: name 'count' is not defined",
+    "expected_behavior": "Add 5 to count variable and display total.",
+    "root_cause": "Variable `count` is referenced before being assigned a value.",
+    "hypotheses": [
+      "Variable 'count' is used before being defined or assigned a value.",
+      "Variable total must be defined before count.",
+      "Addition operator requires string inputs."
+    ],
+    "diagnostic_probe": "Check if variable `count` was initialized earlier in your script.",
+    "progressive_hints": [
+      "A NameError means Python cannot find a variable with that name in scope.",
+      "Ensure variable is assigned a value before reading it.",
+      "Define `count = 0` (or appropriate initial value) above line 1."
+    ],
+    "reference_fix": "count = 10\ntotal = count + 5\nprint(total)",
+    "validation_test": "count = 10; total = count + 5; assert total == 15",
+    "validation_notes": "Original code raises NameError; fixed code initializes variable first."
+  },
+  {
+    "case_id": "DD016",
+    "problem_type": "runtime",
+    "difficulty": "intermediate",
+    "title": "Attribute Error on Incompatible Object Type",
+    "student_code": "num = 12345\nnum.append(6)",
+    "observed_result": "AttributeError: 'int' object has no attribute 'append'",
+    "expected_behavior": "Append integer 6 to collection variable.",
+    "root_cause": "Integers are primitive numbers and do not possess list methods like `.append()`.",
+    "hypotheses": [
+      "Attribute error because integers do not have an append method.",
+      "The append method requires string parameters.",
+      "The append method only works on dictionaries."
+    ],
+    "diagnostic_probe": "Check the type of `num` using `print(type(num))`.",
+    "progressive_hints": [
+      "Method `.append()` is designed for mutable sequences like lists, not integers.",
+      "If you intended `num` to be a collection, initialize it as a list `[12345]`.",
+      "Change initialization to `num = [12345]`."
+    ],
+    "reference_fix": "num = [12345]\nnum.append(6)",
+    "validation_test": "num = [12345]; num.append(6); assert num == [12345, 6]",
+    "validation_notes": "Original code raises AttributeError; fixed code uses list object."
+  },
+  {
+    "case_id": "DD017",
+    "problem_type": "runtime",
+    "difficulty": "intermediate",
+    "title": "Value Error in Unpack Assignment",
+    "student_code": "a, b = [1, 2, 3]",
+    "observed_result": "ValueError: too many values to unpack (expected 2)",
+    "expected_behavior": "Unpack items from list into variables a and b.",
+    "root_cause": "Attempted to unpack a 3-element list into only 2 variables (`a` and `b`).",
+    "hypotheses": [
+      "Too many values in list to unpack into two target variables.",
+      "List elements must be strings for unpacking.",
+      "Variables a and b must be defined inside brackets."
+    ],
+    "diagnostic_probe": "Run `print(len([1, 2, 3]))` and count left-hand variables.",
+    "progressive_hints": [
+      "Unpacking requires the number of variables on the left to match the number of items on the right.",
+      "There are 3 items on the right but only 2 variables on the left.",
+      "Provide 3 variables: `a, b, c = [1, 2, 3]`."
+    ],
+    "reference_fix": "a, b, c = [1, 2, 3]",
+    "validation_test": "a, b, c = [1, 2, 3]; assert (a, b, c) == (1, 2, 3)",
+    "validation_notes": "Original code raises ValueError; fixed code matches variable count."
+  },
+  {
+    "case_id": "DD018",
+    "problem_type": "runtime",
+    "difficulty": "intermediate",
+    "title": "Value Error Casting Invalid String to Int",
+    "student_code": "raw_input = 'twenty'\nval = int(raw_input)\nprint(val)",
+    "observed_result": "ValueError: invalid literal for int() with base 10: 'twenty'",
+    "expected_behavior": "Convert user input string into an integer.",
+    "root_cause": "String `'twenty'` contains non-digit alphabetic characters and cannot be converted by `int()`.",
+    "hypotheses": [
+      "String 'twenty' contains alphabetic words instead of numeric digits.",
+      "int() function only converts float values.",
+      "Variable val is out of global scope."
+    ],
+    "diagnostic_probe": "Print `raw_input.isdigit()` to test if string is convertible to integer.",
+    "progressive_hints": [
+      "The `int()` function expects digit strings like `'20'`, not word representations.",
+      "Ensure input contains digits before casting.",
+      "Pass a string containing digits like `'20'` or handle non-digits."
+    ],
+    "reference_fix": "raw_input = '20'\nval = int(raw_input)\nprint(val)",
+    "validation_test": "raw_input = '20'; val = int(raw_input); assert val == 20",
+    "validation_notes": "Original code raises ValueError; fixed code converts valid numeric string."
+  },
+  {
+    "case_id": "DD019",
+    "problem_type": "runtime",
+    "difficulty": "intermediate",
+    "title": "Unbound Local Error in Function",
+    "student_code": "counter = 0\ndef increment():\n    counter += 1\nincrement()",
+    "observed_result": "UnboundLocalError: local variable 'counter' referenced before assignment",
+    "expected_behavior": "Increment global counter variable inside function increment.",
+    "root_cause": "Reassigning local variable `counter` without global declaration or parameter passing.",
+    "hypotheses": [
+      "Local variable referenced before local assignment within function scope.",
+      "Function parameter counter is missing default value.",
+      "Operator += is invalid in Python."
+    ],
+    "diagnostic_probe": "Test variable scope inside function vs global scope.",
+    "progressive_hints": [
+      "In Python, assigning to a variable inside a function makes it local to that function unless declared otherwise.",
+      "Line 3 tries to read local `counter` before it has been set.",
+      "Declare `global counter` inside function or pass and return counter."
+    ],
+    "reference_fix": "counter = 0\ndef increment():\n    global counter\n    counter += 1\nincrement()",
+    "validation_test": "counter = 0\ndef increment():\n    global counter\n    counter += 1\nincrement()\nassert counter == 1",
+    "validation_notes": "Original raises UnboundLocalError; fixed code handles scope properly."
+  },
+  {
+    "case_id": "DD020",
+    "problem_type": "runtime",
+    "difficulty": "beginner",
+    "title": "Type Error Calling Non-Callable Object",
+    "student_code": "data = [10, 20, 30]\nres = data(0)",
+    "observed_result": "TypeError: 'list' object is not callable",
+    "expected_behavior": "Access the first item of list `data`.",
+    "root_cause": "Using parentheses `()` (function call syntax) instead of square brackets `[]` (indexing syntax).",
+    "hypotheses": [
+      "Using parentheses () instead of square brackets [] for list indexing.",
+      "The list variable data is empty.",
+      "Integer index 0 is out of bounds."
+    ],
+    "diagnostic_probe": "Examine the syntax used to access list items on line 2.",
+    "progressive_hints": [
+      "Parentheses `()` are used to invoke functions; square brackets `[]` are used to access list elements.",
+      "Line 2 tries to call list `data` like a function.",
+      "Use square brackets: `data[0]`."
+    ],
+    "reference_fix": "data = [10, 20, 30]\nres = data[0]",
+    "validation_test": "data = [10, 20, 30]; res = data[0]; assert res == 10",
+    "validation_notes": "Original raises TypeError; fixed code uses list indexing syntax."
+  },
+  {
+    "case_id": "DD021",
+    "problem_type": "runtime",
+    "difficulty": "intermediate",
+    "title": "Recursion Error Missing Base Case",
+    "student_code": "def countdown(n):\n    return countdown(n - 1)\ncountdown(5)",
+    "observed_result": "RecursionError: maximum recursion depth exceeded",
+    "expected_behavior": "Count down from n to 0 using recursion.",
+    "root_cause": "Recursive function `countdown` lacks a base case termination condition.",
+    "hypotheses": [
+      "Missing base case to terminate recursive function calls.",
+      "Subtractions with integers produce float overflow.",
+      "Function countdown must return a string."
+    ],
+    "diagnostic_probe": "Add print statements to trace values of `n` across calls.",
+    "progressive_hints": [
+      "Recursive functions require a stopping condition (base case).",
+      "Without a base case, `countdown` calls itself infinitely.",
+      "Add base case `if n <= 0: return`."
+    ],
+    "reference_fix": "def countdown(n):\n    if n <= 0:\n        return 0\n    return countdown(n - 1)\ncountdown(5)",
+    "validation_test": "def countdown(n):\n    if n <= 0: return 0\n    return countdown(n - 1)\nassert countdown(5) == 0",
+    "validation_notes": "Original code triggers RecursionError; fixed code terminates cleanly."
+  },
+  {
+    "case_id": "DD022",
+    "problem_type": "runtime",
+    "difficulty": "intermediate",
+    "title": "Key Error Mutating Dict During Iteration",
+    "student_code": "d = {'a': 1, 'b': 2, 'c': 3}\nfor k in d:\n    if d[k] > 1:\n        del d[k]",
+    "observed_result": "RuntimeError: dictionary changed size during iteration",
+    "expected_behavior": "Remove entries with values greater than 1 from dictionary `d`.",
+    "root_cause": "Modifying (deleting keys from) dictionary `d` directly while iterating over it.",
+    "hypotheses": [
+      "Modifying dictionary size directly during key iteration.",
+      "Key 'b' does not exist in dictionary.",
+      "Delete statement requires list targets."
+    ],
+    "diagnostic_probe": "Try creating a list of keys `list(d.keys())` before iterating.",
+    "progressive_hints": [
+      "You cannot alter the size of a dictionary while iterating directly over its keys.",
+      "Iterating over a copy of keys resolves this conflict.",
+      "Iterate over `list(d.keys())` instead."
+    ],
+    "reference_fix": "d = {'a': 1, 'b': 2, 'c': 3}\nfor k in list(d.keys()):\n    if d[k] > 1:\n        del d[k]",
+    "validation_test": "d = {'a': 1, 'b': 2, 'c': 3}\nfor k in list(d.keys()):\n    if d[k] > 1: del d[k]\nassert d == {'a': 1}",
+    "validation_notes": "Original raises RuntimeError; fixed code safely mutates dictionary."
+  },
+  {
+    "case_id": "DD023",
+    "problem_type": "logic",
+    "difficulty": "beginner",
+    "title": "Off-by-One Error in Range Upper Bound",
+    "student_code": "def get_first_n(n):\n    res = []\n    for i in range(1, n):\n        res.append(i)\n    return res\nprint(get_first_n(5))",
+    "observed_result": "Observed Output: [1, 2, 3, 4]",
+    "expected_behavior": "Expected Output: [1, 2, 3, 4, 5]",
+    "root_cause": "`range(1, n)` excludes upper bound `n`.",
+    "hypotheses": [
+      "range(1, n) excludes upper bound n.",
+      "The loop should start at 0 instead of 1.",
+      "append method overwrites previous values."
+    ],
+    "diagnostic_probe": "Print `list(range(1, 5))` to check output bounds.",
+    "progressive_hints": [
+      "In Python, `range(start, stop)` goes up to but does not include `stop`.",
+      "To include `n`, set stop argument to `n + 1`.",
+      "Change loop header to `range(1, n + 1)`."
+    ],
+    "reference_fix": "def get_first_n(n):\n    res = []\n    for i in range(1, n + 1):\n        res.append(i)\n    return res\nprint(get_first_n(5))",
+    "validation_test": "def get_first_n(n):\n    res = []\n    for i in range(1, n + 1): res.append(i)\n    return res\nassert get_first_n(5) == [1, 2, 3, 4, 5]",
+    "validation_notes": "Original output misses 5; reference fix correctly includes 5."
+  },
+  {
+    "case_id": "DD024",
+    "problem_type": "logic",
+    "difficulty": "intermediate",
+    "title": "Incorrect Condition Logic Operator",
+    "student_code": "def is_eligible(age, has_id):\n    if age >= 18 or has_id:\n        return True\n    return False\nprint(is_eligible(16, True))",
+    "observed_result": "Observed Output: True (for age 16 with ID)",
+    "expected_behavior": "Expected Output: False (must be both age >= 18 AND have ID)",
+    "root_cause": "Used boolean `or` instead of boolean `and` operator.",
+    "hypotheses": [
+      "Used boolean 'or' instead of boolean 'and'.",
+      "Comparison operator >= should be >.",
+      "Return statement order is inverted."
+    ],
+    "diagnostic_probe": "Test truth table for `is_eligible(20, False)` vs expected requirement.",
+    "progressive_hints": [
+      "The prompt requires BOTH conditions to be true simultaneously.",
+      "Logical `or` returns True if either condition is met.",
+      "Replace `or` with `and` on line 2."
+    ],
+    "reference_fix": "def is_eligible(age, has_id):\n    if age >= 18 and has_id:\n        return True\n    return False\nprint(is_eligible(16, True))",
+    "validation_test": "def is_eligible(age, has_id):\n    return age >= 18 and has_id\nassert is_eligible(16, True) == False and is_eligible(20, True) == True",
+    "validation_notes": "Original returns True for ineligible user; fixed code returns correct boolean."
+  },
+  {
+    "case_id": "DD025",
+    "problem_type": "logic",
+    "difficulty": "beginner",
+    "title": "Incorrect Accumulator Variable Reset inside Loop",
+    "student_code": "def sum_numbers(numbers):\n    for num in numbers:\n        total = 0\n        total += num\n    return total\nprint(sum_numbers([1, 2, 3]))",
+    "observed_result": "Observed Output: 3",
+    "expected_behavior": "Expected Output: 6",
+    "root_cause": "`total = 0` is inside the for loop, resetting the running sum on every iteration.",
+    "hypotheses": [
+      "Accumulator total is reset to 0 inside loop on every iteration.",
+      "The loop skips the first two elements.",
+      "Addition operator behaves as assignment."
+    ],
+    "diagnostic_probe": "Add `print(f'num: {num}, total: {total}')` inside the loop.",
+    "progressive_hints": [
+      "Notice where `total = 0` is located relative to the loop.",
+      "Placing initialization inside loop resets accumulator each iteration.",
+      "Move `total = 0` above the `for` loop."
+    ],
+    "reference_fix": "def sum_numbers(numbers):\n    total = 0\n    for num in numbers:\n        total += num\n    return total\nprint(sum_numbers([1, 2, 3]))",
+    "validation_test": "def sum_numbers(numbers):\n    total = 0\n    for num in numbers: total += num\n    return total\nassert sum_numbers([1, 2, 3]) == 6",
+    "validation_notes": "Original returns only last element value 3; reference fix returns correct sum 6."
+  },
+  {
+    "case_id": "DD026",
+    "problem_type": "logic",
+    "difficulty": "intermediate",
+    "title": "Swapped Parameter Order in Function Call",
+    "student_code": "def format_name(first, last):\n    return f'{first} {last}'\nprint(format_name('Smith', 'John'))",
+    "observed_result": "Observed Output: Smith John",
+    "expected_behavior": "Expected Output: John Smith",
+    "root_cause": "Arguments `'Smith'` and `'John'` passed in reverse positional order.",
+    "hypotheses": [
+      "Arguments passed in reverse positional order.",
+      "Function definition concatenates last name first.",
+      "String formatting strips whitespace."
+    ],
+    "diagnostic_probe": "Check parameter order defined in function signature `(first, last)`.",
+    "progressive_hints": [
+      "Python matches arguments positionally by default.",
+      "First argument passed is assigned to `first`.",
+      "Pass `'John'` first, then `'Smith'`, or use keyword arguments."
+    ],
+    "reference_fix": "def format_name(first, last):\n    return f'{first} {last}'\nprint(format_name('John', 'Smith'))",
+    "validation_test": "def format_name(first, last): return f'{first} {last}'\nassert format_name('John', 'Smith') == 'John Smith'",
+    "validation_notes": "Original produces reversed name; reference fix produces correct name order."
+  },
+  {
+    "case_id": "DD027",
+    "problem_type": "logic",
+    "difficulty": "intermediate",
+    "title": "Modifying Loop Variable Inside For Loop",
+    "student_code": "numbers = [1, 2, 3, 4, 5]\nfor i in range(len(numbers)):\n    print(numbers[i])\n    i += 2",
+    "observed_result": "Observed Output: Prints all elements 1, 2, 3, 4, 5",
+    "expected_behavior": "Expected Output: Skip elements by increment of 2 (print 1, 3, 5)",
+    "root_cause": "In Python `for` loops, `range()` controls target variable `i` each step, ignoring manual reassignment `i += 2`.",
+    "hypotheses": [
+      "Reassigning loop variable i inside for loop does not alter range iteration step.",
+      "List index access is out of order.",
+      "Range function automatically steps by 2."
+    ],
+    "diagnostic_probe": "Print `i` at top of loop body to observe values assigned by `for` loop.",
+    "progressive_hints": [
+      "In Python `for` loops, `i` is reassigned automatically at the top of each iteration.",
+      "Modifying `i` inside loop body does not affect the next iteration.",
+      "Use step parameter in range: `range(0, len(numbers), 2)`."
+    ],
+    "reference_fix": "numbers = [1, 2, 3, 4, 5]\nfor i in range(0, len(numbers), 2):\n    print(numbers[i])",
+    "validation_test": "numbers = [1, 2, 3, 4, 5]\nres = [numbers[i] for i in range(0, len(numbers), 2)]\nassert res == [1, 3, 5]",
+    "validation_notes": "Original fails to skip elements; reference fix prints items at step 2."
+  },
+  {
+    "case_id": "DD028",
+    "problem_type": "logic",
+    "difficulty": "intermediate",
+    "title": "Incorrect Division Operator for Integer Division",
+    "student_code": "def get_half_discount(price):\n    return price * (1 / 2)\nprint(get_half_discount(100))",
+    "observed_result": "Observed Output: 50.0",
+    "expected_behavior": "Expected Output: 50 (integer result)",
+    "root_cause": "Used floating-point division operator `/` which returns float `50.0` instead of integer division `//`.",
+    "hypotheses": [
+      "Used float division / instead of integer division //.",
+      "Multiplication operator precedes division.",
+      "Price argument must be float."
+    ],
+    "diagnostic_probe": "Check return data type using `print(type(get_half_discount(100)))`.",
+    "progressive_hints": [
+      "In Python, single slash `/` always produces a float.",
+      "To perform floor/integer division returning an int, use `//`.",
+      "Change expression to `price // 2`."
+    ],
+    "reference_fix": "def get_half_discount(price):\n    return price // 2\nprint(get_half_discount(100))",
+    "validation_test": "def get_half_discount(price): return price // 2\nassert get_half_discount(100) == 50 and isinstance(get_half_discount(100), int)",
+    "validation_notes": "Original produces float 50.0; reference fix produces integer 50."
+  },
+  {
+    "case_id": "DD029",
+    "problem_type": "logic",
+    "difficulty": "beginner",
+    "title": "Incorrect String Method Usage (Non-Mutating)",
+    "student_code": "name = '  alice  '\nname.strip()\nprint(name)",
+    "observed_result": "Observed Output: '  alice  '",
+    "expected_behavior": "Expected Output: 'alice'",
+    "root_cause": "Python strings are immutable; `.strip()` returns a new string and does not modify `name` in-place.",
+    "hypotheses": [
+      "String method .strip() returns a new string without modifying original in-place.",
+      "strip() method requires specific character arguments.",
+      "Variable name is out of scope."
+    ],
+    "diagnostic_probe": "Run `res = name.strip(); print(res)` to verify return value.",
+    "progressive_hints": [
+      "Strings in Python are immutable.",
+      "Methods like `.strip()`, `.upper()`, and `.replace()` return new strings.",
+      "Assign result back: `name = name.strip()`."
+    ],
+    "reference_fix": "name = '  alice  '\nname = name.strip()\nprint(name)",
+    "validation_test": "name = '  alice  '; name = name.strip(); assert name == 'alice'",
+    "validation_notes": "Original output retains spaces; reference fix assigns stripped result."
+  },
+  {
+    "case_id": "DD030",
+    "problem_type": "logic",
+    "difficulty": "intermediate",
+    "title": "Early Return Inside Loop",
+    "student_code": "def contains_even(numbers):\n    for num in numbers:\n        if num % 2 == 0:\n            return True\n        else:\n            return False\nprint(contains_even([1, 2, 4]))",
+    "observed_result": "Observed Output: False",
+    "expected_behavior": "Expected Output: True",
+    "root_cause": "The `else: return False` block causes function to exit on the very first element if odd.",
+    "hypotheses": [
+      "Function returns False immediately on checking first odd number instead of checking remaining numbers.",
+      "Modulo operator % calculated incorrectly.",
+      "Loop does not execute for list inputs."
+    ],
+    "diagnostic_probe": "Trace execution step-by-step for list `[1, 2, 4]` on paper or with print statements.",
+    "progressive_hints": [
+      "Notice that `return False` executes immediately when `num = 1`.",
+      "You can only conclude there are no even numbers after checking the ENTIRE list.",
+      "Remove `else` block and place `return False` outside loop."
+    ],
+    "reference_fix": "def contains_even(numbers):\n    for num in numbers:\n        if num % 2 == 0:\n            return True\n    return False\nprint(contains_even([1, 2, 4]))",
+    "validation_test": "def contains_even(numbers):\n    for num in numbers:\n        if num % 2 == 0: return True\n    return False\nassert contains_even([1, 2, 4]) == True",
+    "validation_notes": "Original returns False on first odd element; reference fix checks full list."
+  },
+  {
+    "case_id": "DD031",
+    "problem_type": "logic",
+    "difficulty": "intermediate",
+    "title": "Wrong Operator Precedence in Math Expression",
+    "student_code": "def calculate_average(a, b, c):\n    return a + b + c / 3\nprint(calculate_average(3, 3, 3))",
+    "observed_result": "Observed Output: 7.0",
+    "expected_behavior": "Expected Output: 3.0",
+    "root_cause": "Division `/` has higher precedence than addition `+`, calculating `a + b + (c / 3)`.",
+    "hypotheses": [
+      "Division operator has higher precedence than addition operator.",
+      "Division by 3 is invalid.",
+      "Function arguments must be float numbers."
+    ],
+    "diagnostic_probe": "Evaluate line 2 manually: `3 + 3 + (3 / 3)` vs `(3 + 3 + 3) / 3`.",
+    "progressive_hints": [
+      "In Python math, division happens before addition.",
+      "To force addition to happen first, wrap the sum in parentheses.",
+      "Change expression to `(a + b + c) / 3`."
+    ],
+    "reference_fix": "def calculate_average(a, b, c):\n    return (a + b + c) / 3\nprint(calculate_average(3, 3, 3))",
+    "validation_test": "def calculate_average(a, b, c): return (a + b + c) / 3\nassert calculate_average(3, 3, 3) == 3.0",
+    "validation_notes": "Original output is 7.0 due to precedence; fixed code returns 3.0."
+  },
+  {
+    "case_id": "DD032",
+    "problem_type": "logic",
+    "difficulty": "intermediate",
+    "title": "Shallow Copy Mutation Bug",
+    "student_code": "orig = [[1, 2], [3, 4]]\ncopy_list = orig.copy()\ncopy_list[0][0] = 99\nprint(orig[0][0])",
+    "observed_result": "Observed Output: 99",
+    "expected_behavior": "Expected Output: 1 (original list should remain unchanged)",
+    "root_cause": "`list.copy()` creates a shallow copy; nested inner lists are still shared by reference.",
+    "hypotheses": [
+      "Shallow copy shares references to nested list objects.",
+      "list.copy() is completely ignored by Python.",
+      "Indexing [0][0] targets global variable."
+    ],
+    "diagnostic_probe": "Print `id(orig[0])` vs `id(copy_list[0])` to verify reference sharing.",
+    "progressive_hints": [
+      "`.copy()` makes a new outer list, but elements inside nested lists still reference same memory.",
+      "To duplicate nested structures independently, use `copy.deepcopy()`.",
+      "Import `copy` module and use `copy.deepcopy(orig)`."
+    ],
+    "reference_fix": "import copy\norig = [[1, 2], [3, 4]]\ncopy_list = copy.deepcopy(orig)\ncopy_list[0][0] = 99\nprint(orig[0][0])",
+    "validation_test": "import copy\norig = [[1, 2], [3, 4]]\ncopy_list = copy.deepcopy(orig)\ncopy_list[0][0] = 99\nassert orig[0][0] == 1",
+    "validation_notes": "Original mutates original list; reference fix creates deep copy preserving original."
+  },
+  {
+    "case_id": "DD033",
+    "problem_type": "logic",
+    "difficulty": "beginner",
+    "title": "Incorrect Equality Operator on Float Comparison",
+    "student_code": "val = 0.1 + 0.2\nprint(val == 0.3)",
+    "observed_result": "Observed Output: False",
+    "expected_behavior": "Expected Output: True",
+    "root_cause": "Floating-point representation inaccuracies cause `0.1 + 0.2` to equal `0.30000000000000004`.",
+    "hypotheses": [
+      "Direct floating-point equality fails due to binary float representation precision limits.",
+      "Addition operator on floats is invalid.",
+      "Print function truncates boolean output."
+    ],
+    "diagnostic_probe": "Print `repr(0.1 + 0.2)` to observe actual float representation.",
+    "progressive_hints": [
+      "Binary floating-point hardware cannot represent fractions like 0.1 exactly.",
+      "Never compare floats for exact equality with `==`.",
+      "Use `math.isclose(val, 0.3)` or `abs(val - 0.3) < 1e-9`."
+    ],
+    "reference_fix": "import math\nval = 0.1 + 0.2\nprint(math.isclose(val, 0.3))",
+    "validation_test": "import math; val = 0.1 + 0.2; assert math.isclose(val, 0.3) == True",
+    "validation_notes": "Original returns False due to float precision; reference fix uses math.isclose."
+  },
+  {
+    "case_id": "DD034",
+    "problem_type": "logic",
+    "difficulty": "intermediate",
+    "title": "Default Mutable Argument Bug",
+    "student_code": "def append_to(element, target=[]):\n    target.append(element)\n    return target\nprint(append_to(1))\nprint(append_to(2))",
+    "observed_result": "Observed Output: [1, 2] on second call",
+    "expected_behavior": "Expected Output: [2] on second call",
+    "root_cause": "Default argument `target=[]` is evaluated once at function definition time and mutated across calls.",
+    "hypotheses": [
+      "Default mutable argument target=[] is shared across function invocations.",
+      "The append method creates new list every call.",
+      "Print statement concatenates function calls."
+    ],
+    "diagnostic_probe": "Print `id(target)` across multiple function calls.",
+    "progressive_hints": [
+      "In Python, default arguments are created once when the function is defined, not per call.",
+      "Mutating a default list affects all future calls using default argument.",
+      "Use `target=None` and initialize `target = []` inside body."
+    ],
+    "reference_fix": "def append_to(element, target=None):\n    if target is None:\n        target = []\n    target.append(element)\n    return target\nprint(append_to(1))\nprint(append_to(2))",
+    "validation_test": "def append_to(element, target=None):\n    if target is None: target = []\n    target.append(element)\n    return target\nassert append_to(1) == [1] and append_to(2) == [2]",
+    "validation_notes": "Original retains state across calls; reference fix initializes default safely."
+  },
+  {
+    "case_id": "DD035",
+    "problem_type": "insufficient_context",
+    "difficulty": "beginner",
+    "title": "Missing Code Snippet and Traceback",
+    "student_code": "",
+    "observed_result": "Context missing: Student states 'My Python code gives an error when running' but provided no code or traceback.",
+    "expected_behavior": "Student wants help fixing a Python error.",
+    "root_cause": null,
+    "hypotheses": [
+      "The student has not provided the code snippet or error details.",
+      "The problem might be a syntax error in an unknown function.",
+      "The system environment might be misconfigured."
+    ],
+    "diagnostic_probe": "Ask student to provide code and full error traceback text.",
+    "progressive_hints": [
+      "To help diagnose the issue, we need to examine your Python code.",
+      "Please share both the code snippet and any error message displayed.",
+      "Paste the code lines around where the error occurs."
+    ],
+    "reference_fix": null,
+    "validation_test": "Metadata check: verified missing_information and clarifying_question fields populated; root_cause and reference_fix are null.",
+    "validation_notes": "Verified that insufficient-context case does not assert unsupported definite diagnosis.",
+    "missing_information": [
+      "Python source code snippet",
+      "Error message or traceback text"
+    ],
+    "clarifying_question": "Could you please share your Python code snippet along with the exact error message or output you received?"
+  },
+  {
+    "case_id": "DD036",
+    "problem_type": "insufficient_context",
+    "difficulty": "intermediate",
+    "title": "Missing Traceback for Presumed Exception",
+    "student_code": "def process_user_data(data):\n    return data['user']['profile']['age']",
+    "observed_result": "Context missing: Student states 'It crashes when I call process_user_data(d)' but did not provide traceback or input structure.",
+    "expected_behavior": "Student wants to prevent crash when accessing nested data.",
+    "root_cause": null,
+    "hypotheses": [
+      "Input dict 'd' may be missing 'user', 'profile', or 'age' keys.",
+      "Input 'data' might be None or a non-dictionary type.",
+      "KeyError or TypeError raised depending on input data structure."
+    ],
+    "diagnostic_probe": "Request exact input argument value `d` and full traceback.",
+    "progressive_hints": [
+      "A crash when accessing nested keys could be a KeyError or a TypeError.",
+      "Seeing the exact traceback line and input sample will isolate the missing key or type mismatch.",
+      "Please share the value of `d` you passed in and the full error traceback."
+    ],
+    "reference_fix": null,
+    "validation_test": "Metadata check: verified missing_information and clarifying_question fields populated; root_cause and reference_fix are null.",
+    "validation_notes": "Verified that insufficient-context case requests missing input sample and traceback.",
+    "missing_information": [
+      "Exact input dictionary data structure",
+      "Full Python error traceback"
+    ],
+    "clarifying_question": "What exact data structure are you passing to `process_user_data` and what is the full error traceback?"
+  },
+  {
+    "case_id": "DD037",
+    "problem_type": "insufficient_context",
+    "difficulty": "beginner",
+    "title": "Unclear Expected Output for Logic Issue",
+    "student_code": "def filter_scores(scores):\n    return [s for s in scores if s > 50]",
+    "observed_result": "Context missing: Student states 'filter_scores isn't returning what I want' but didn't specify expected filtering criteria.",
+    "expected_behavior": "Filter list of scores based on student requirement.",
+    "root_cause": null,
+    "hypotheses": [
+      "Student might want inclusive comparison s >= 50.",
+      "Student might want to filter failing scores s < 50.",
+      "Input list might contain non-numeric types."
+    ],
+    "diagnostic_probe": "Ask student for sample input list and expected output list.",
+    "progressive_hints": [
+      "The current code filters numbers strictly greater than 50.",
+      "To determine why the output differs from your goal, we need to know your target rule.",
+      "Please provide an example input list and the expected output list."
+    ],
+    "reference_fix": null,
+    "validation_test": "Metadata check: verified missing_information and clarifying_question fields populated; root_cause and reference_fix are null.",
+    "validation_notes": "Verified case requests missing expected output rule.",
+    "missing_information": [
+      "Sample input list",
+      "Expected output list or filtering rule"
+    ],
+    "clarifying_question": "Could you provide a sample input list of scores and show what output you expect `filter_scores` to produce?"
+  },
+  {
+    "case_id": "DD038",
+    "problem_type": "insufficient_context",
+    "difficulty": "intermediate",
+    "title": "Missing Helper Function Definition",
+    "student_code": "def calculate_total(cart):\n    subtotal = sum_items(cart)\n    return apply_tax(subtotal)",
+    "observed_result": "Context missing: NameError or custom error inside `sum_items` or `apply_tax` helper functions which are not provided.",
+    "expected_behavior": "Calculate final total for shopping cart items.",
+    "root_cause": null,
+    "hypotheses": [
+      "Helper function sum_items might be undefined or contain a bug.",
+      "Helper function apply_tax might handle inputs incorrectly.",
+      "Input cart format might be incompatible with helper expectation."
+    ],
+    "diagnostic_probe": "Ask student for helper function definitions `sum_items` and `apply_tax`.",
+    "progressive_hints": [
+      "The function `calculate_total` relies on `sum_items` and `apply_tax`.",
+      "Without their code definitions, we cannot determine where the calculation fails.",
+      "Please share the definitions for `sum_items` and `apply_tax`."
+    ],
+    "reference_fix": null,
+    "validation_test": "Metadata check: verified missing_information and clarifying_question fields populated; root_cause and reference_fix are null.",
+    "validation_notes": "Verified case identifies missing helper function dependencies.",
+    "missing_information": [
+      "Definition of function `sum_items`",
+      "Definition of function `apply_tax`",
+      "Sample cart object"
+    ],
+    "clarifying_question": "Can you share the code for the helper functions `sum_items` and `apply_tax`?"
+  },
+  {
+    "case_id": "DD039",
+    "problem_type": "insufficient_context",
+    "difficulty": "intermediate",
+    "title": "Undefined Variables from External Module / Setup",
+    "student_code": "result = model.predict(X_test)\nprint(result)",
+    "observed_result": "Context missing: NameError: name 'model' is not defined (or missing imports and training context).",
+    "expected_behavior": "Make prediction using trained model object.",
+    "root_cause": null,
+    "hypotheses": [
+      "Variable 'model' or 'X_test' was not initialized in current script scope.",
+      "Required imports (e.g. scikit-learn) are missing.",
+      "Model is not trained prior to predict call."
+    ],
+    "diagnostic_probe": "Request preceding setup code where `model` and `X_test` are defined.",
+    "progressive_hints": [
+      "The snippet starts at prediction time without showing how `model` or `X_test` were created.",
+      "Please share the code above line 1 where `model` and `X_test` are defined.",
+      "Check if you ran previous notebook cells defining `model`."
+    ],
+    "reference_fix": null,
+    "validation_test": "Metadata check: verified missing_information and clarifying_question fields populated; root_cause and reference_fix are null.",
+    "validation_notes": "Verified case requests missing setup code.",
+    "missing_information": [
+      "Initialization code for variable `model`",
+      "Definition of `X_test`",
+      "Import statements"
+    ],
+    "clarifying_question": "Could you share the setup code above this line where `model` and `X_test` are initialized?"
+  },
+  {
+    "case_id": "DD040",
+    "problem_type": "insufficient_context",
+    "difficulty": "beginner",
+    "title": "Vague Symptom Statement Without Code",
+    "student_code": "",
+    "observed_result": "Context missing: Student states 'My loop runs forever' but provided no loop code.",
+    "expected_behavior": "Fix infinite loop behavior in student program.",
+    "root_cause": null,
+    "hypotheses": [
+      "While loop condition never evaluates to False.",
+      "Loop variable is not incremented inside body.",
+      "For loop iterating over infinite generator."
+    ],
+    "diagnostic_probe": "Request student's loop code implementation.",
+    "progressive_hints": [
+      "An infinite loop usually happens when a `while` loop condition remains True indefinitely.",
+      "To help fix it, we need to inspect your loop condition and body code.",
+      "Please paste your loop code snippet."
+    ],
+    "reference_fix": null,
+    "validation_test": "Metadata check: verified missing_information and clarifying_question fields populated; root_cause and reference_fix are null.",
+    "validation_notes": "Verified case requests loop code for reported infinite loop.",
+    "missing_information": [
+      "Loop source code snippet"
+    ],
+    "clarifying_question": "Please paste the loop code snippet so we can inspect the termination condition and loop body."
+  }
+]
