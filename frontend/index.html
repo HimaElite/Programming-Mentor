@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Debugging Detective — an AI Python debugging mentor that guides with hypotheses and probes instead of handing over answers.">
+  <title>Debugging Detective — AI Python Mentor</title>
+  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2218%22 fill=%22%23f4ead7%22/><circle cx=%2244%22 cy=%2244%22 r=%2224%22 fill=%22none%22 stroke=%22%23241f19%22 stroke-width=%228%22/><path d=%22M61 61 L82 82%22 stroke=%22%23a63a2b%22 stroke-width=%2210%22 stroke-linecap=%22round%22/></svg>">
+</head>
+<body>
+  <a class="skip-link" href="#mainWorkspace">Skip to workspace</a>
+
+  <!-- Header / Navigation -->
+  <header class="app-header" role="banner">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <circle cx="10.5" cy="10.5" r="6.5"></circle>
+            <path d="m15.5 15.5 4.5 4.5"></path>
+          </svg>
+        </span>
+        <div class="brand-copy">
+          <h1 class="brand-title">Debugging Detective</h1>
+          <p class="brand-subtitle">An AI mentor that asks before it answers</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="themeToggleBtn" class="btn btn-outline btn-sm" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <svg class="icon theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <span class="btn-label" id="themeToggleLabel">Dark</span>
+        </button>
+        <button id="langToggleBtn" class="btn btn-outline btn-sm" type="button" aria-label="Switch language to Arabic" title="تبديل اللغة إلى العربية">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"></path>
+          </svg>
+          <span class="btn-label" id="langToggleLabel">العربية</span>
+        </button>
+        <button id="onboardingBtn" class="btn btn-outline btn-sm" type="button" aria-label="Open onboarding guide">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"></path>
+            <path d="M4 20.5V5.5"></path>
+            <path d="M8.5 7h7.5M8.5 11h5.5"></path>
+          </svg>
+          <span class="btn-label" id="onboardingBtnLabel">Onboarding guide</span>
+        </button>
+        <button id="handoverBtn" class="btn btn-outline btn-sm" type="button" aria-label="Open instructor handover package">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12"></path>
+            <path d="m7 10 5 5 5-5"></path>
+            <path d="M5 21h14"></path>
+          </svg>
+          <span class="btn-label" id="handoverBtnLabel">Instructor handover</span>
+        </button>
+        <div id="backendStatus" class="status-pill status-loading" role="status" title="Checking backend health…">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="status-text" id="statusText">Connecting…</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3-Step Focused Workflow Bar -->
+  <nav class="stepper-bar" id="stepperBar" role="tablist" aria-label="Debugging steps">
+    <div class="stepper-tabs">
+      <button type="button" class="step-tab active" id="stepTabIntake" data-step="intake" role="tab" aria-selected="true" onclick="goToStep('intake')">
+        <span class="step-num" aria-hidden="true">1</span>
+        <span class="step-label" id="stepLabelIntake">Open Case</span>
+      </button>
+      <span class="step-sep" aria-hidden="true">→</span>
+      <button type="button" class="step-tab" id="stepTabBoard" data-step="board" role="tab" aria-selected="false" onclick="goToStep('board')">
+        <span class="step-num" aria-hidden="true">2</span>
+        <span class="step-label" id="stepLabelBoard">Suspects &amp; Probe</span>
+        <span class="step-badge hidden" id="stepBoardBadge">0</span>
+      </button>
+      <span class="step-sep" aria-hidden="true">→</span>
+      <button type="button" class="step-tab" id="stepTabChat" data-step="chat" role="tab" aria-selected="false" onclick="goToStep('chat')">
+        <span class="step-num" aria-hidden="true">3</span>
+        <span class="step-label" id="stepLabelChat">Mentoring Chat</span>
+        <span class="step-badge hidden" id="stepChatBadge">0</span>
+      </button>
+    </div>
+
+    <div class="stepper-level-quick" role="group" aria-label="Quick assistance level switcher">
+      <span class="quick-lvl-title" id="quickLvlTitle">Level:</span>
+      <button type="button" class="quick-lvl-btn active" data-level="1" onclick="handleLevelClick(1)">L1</button>
+      <button type="button" class="quick-lvl-btn" data-level="2" onclick="handleLevelClick(2)">L2</button>
+      <button type="button" class="quick-lvl-btn" data-level="3" onclick="handleLevelClick(3)">L3</button>
+      <button type="button" class="quick-lvl-btn" data-level="4" onclick="handleLevelClick(4)">L4</button>
+    </div>
+  </nav>
+
+  <!-- Main Workspace (shows 1 focused step at a time) -->
+  <main id="mainWorkspace" class="workspace step-intake" role="main">
+
+    <!-- Left rail: Case intake & assistance controls -->
+    <section class="panel intake-panel" aria-labelledby="intakeHeading">
+      <div class="panel-head intake-head">
+        <div>
+          <p class="eyebrow" id="intakeEyebrow">01 · Case intake</p>
+          <h2 id="intakeHeading" class="panel-title">Open a case file</h2>
+        </div>
+        <button id="intakeToggle" type="button" class="btn btn-xs btn-outline panel-toggle" aria-expanded="true" aria-controls="intakeBody" aria-label="Minimize intake panel">
+          <svg class="icon panel-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 15 6-6 6 6"></path>
+          </svg>
+          <span class="panel-toggle-label">Minimize</span>
+        </button>
+      </div>
+
+      <div id="intakeBody" class="panel-collapsible">
+        <div class="sample-loader">
+          <label for="sampleSelect" class="field-label" id="sampleLabel">Load a benchmark sample</label>
+          <div class="select-wrap">
+            <select id="sampleSelect" class="select">
+              <option value="">Choose a sample case…</option>
+            </select>
+            <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Assistance Level Selector -->
+        <div class="level-card tone-1" id="levelCard" role="region" aria-label="Assistance level control">
+          <div class="level-head">
+            <span class="eyebrow" id="levelEyebrow">Your control</span>
+            <span id="levelBadge" class="level-badge level-1-badge">L1 · Inform</span>
+          </div>
+          <div class="level-options" role="radiogroup" aria-label="Choose assistance level from 1 to 4">
+            <button type="button" class="level-btn active" data-level="1" role="radio" aria-checked="true" id="btnLevel1">
+              <span class="level-num" aria-hidden="true">1</span>
+              <span class="level-name" id="lvlName1">Inform</span>
+              <span class="level-hint" id="lvlHint1">Probes</span>
+            </button>
+            <button type="button" class="level-btn" data-level="2" role="radio" aria-checked="false" id="btnLevel2">
+              <span class="level-num" aria-hidden="true">2</span>
+              <span class="level-name" id="lvlName2">Support</span>
+              <span class="level-hint" id="lvlHint2">Concepts</span>
+            </button>
+            <button type="button" class="level-btn" data-level="3" role="radio" aria-checked="false" id="btnLevel3">
+              <span class="level-num" aria-hidden="true">3</span>
+              <span class="level-name" id="lvlName3">Control</span>
+              <span class="level-hint" id="lvlHint3">Skeletons</span>
+            </button>
+            <button type="button" class="level-btn" data-level="4" role="radio" aria-checked="false" id="btnLevel4">
+              <span class="level-num" aria-hidden="true">4</span>
+              <span class="level-name" id="lvlName4">Override</span>
+              <span class="level-hint" id="lvlHint4">Reveal fix</span>
+            </button>
+          </div>
+          <p id="levelDesc" class="level-desc">
+            <strong>Level 1 · Inform:</strong> diagnostic questions and tiny experiments only. No corrected code.
+          </p>
+        </div>
+
+        <!-- Code & Error Inputs -->
+        <form id="intakeForm" class="intake-form" novalidate>
+          <div class="field">
+            <div class="field-head">
+              <label for="codeInput" class="field-label" id="codeLabel">Python code</label>
+              <span class="char-count" id="codeCount">0 / 25,000</span>
+            </div>
+            <textarea id="codeInput" class="textarea code-font" maxlength="25000" rows="9" placeholder="def my_function(items):&#10;    # Paste the Python code that misbehaves…&#10;    return items[10]" spellcheck="false" aria-describedby="codeError" dir="ltr"></textarea>
+            <p class="field-error hidden" id="codeError" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="errorInput" class="field-label" id="errorLabel">Error, traceback or symptoms</label>
+              <span class="char-count" id="errorCount">0 / 10,000</span>
+            </div>
+            <textarea id="errorInput" class="textarea code-font textarea-error" maxlength="10000" rows="4" placeholder="IndexError: list index out of range&#10;— or describe what happened instead of what you expected." spellcheck="false" dir="ltr"></textarea>
+          </div>
+
+          <div class="button-row">
+            <button type="submit" id="submitDebugBtn" class="btn btn-primary btn-lg">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+                <circle cx="10.5" cy="10.5" r="6.5"></circle>
+                <path d="m15.5 15.5 4.5 4.5"></path>
+              </svg>
+              <span class="btn-text" id="investigateBtnLabel">Investigate error</span>
+            </button>
+            <button type="button" id="resetBtn" class="btn btn-ghost" title="Reset the current case" aria-label="Reset the current case">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 4v5h5"></path>
+                <path d="M3.5 9a9 9 0 1 1-1 5.5"></path>
+              </svg>
+              <span class="btn-label" id="resetBtnLabel">Reset</span>
+            </button>
+          </div>
+          <p class="field-note" id="fieldNoteText">Your code is never executed on the server. Probes run on your own machine.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Right column: Evidence board + dialogue -->
+    <div class="investigation">
+
+      <!-- Hypothesis Case File -->
+      <section class="panel board-panel" aria-labelledby="boardHeading">
+        <div class="panel-head board-head">
+          <div>
+            <p class="eyebrow" id="boardEyebrow">02 · Evidence board</p>
+            <h2 id="boardHeading" class="panel-title">The Detective's case file</h2>
+          </div>
+          <div class="board-head-tools">
+            <span class="count-chip" id="suspectsCount">No suspects yet</span>
+            <button id="boardToggle" type="button" class="btn btn-xs btn-outline board-toggle panel-toggle" aria-expanded="true" aria-controls="boardBody" aria-label="Minimize the evidence board to give the chat more room">
+              <svg class="icon board-toggle-icon panel-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 15 6-6 6 6"></path>
+              </svg>
+              <span class="board-toggle-label panel-toggle-label" id="boardToggleLabel">Minimize</span>
+            </button>
+          </div>
+        </div>
+        <p class="section-desc" id="boardDesc">Plot your suspects, then run a targeted probe before you touch the code.</p>
+
+        <div class="board-scroll panel-collapsible" id="boardBody">
+          <div id="suspectsContainer" class="suspects-grid" role="list" aria-label="Suspect hypotheses">
+            <div class="empty-state">
+              <span class="empty-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                  <circle cx="10.5" cy="10.5" r="6.5"></circle>
+                  <path d="m15.5 15.5 4.5 4.5"></path>
+                  <path d="M8 10.5h5M10.5 8v5"></path>
+                </svg>
+              </span>
+              <h3 class="empty-title" id="emptyTitle">No case file yet</h3>
+              <p id="emptyDesc">Paste your Python code and error on the left, then press <strong>Investigate error</strong> to generate suspect hypotheses.</p>
+            </div>
+          </div>
+
+          <!-- Diagnostic Probe Runner -->
+          <div id="probeContainer" class="probe-card hidden" role="region" aria-label="Recommended diagnostic probe">
+            <div class="probe-head">
+              <span class="probe-tag" id="probeTagText">FORENSICS · recommended probe</span>
+              <div class="probe-head-actions">
+                <button id="copyProbeBtn" type="button" class="btn btn-xs btn-outline">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+                    <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+                  </svg>
+                  <span id="copyProbeLabel">Copy code</span>
+                </button>
+                <button id="probeToggleBtn" type="button" class="btn btn-xs btn-outline probe-toggle" aria-expanded="true" aria-controls="probeBody" aria-label="Minimize probe">
+                  <svg class="icon probe-toggle-icon panel-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 15 6-6 6 6"></path>
+                  </svg>
+                  <span class="probe-toggle-label panel-toggle-label" id="probeToggleLabel">Minimize</span>
+                </button>
+              </div>
+            </div>
+            <div id="probeBody" class="probe-collapsible">
+              <p id="probeDesc" class="probe-desc"></p>
+              <div class="code-block probe-code-block" dir="ltr">
+                <div class="code-block-bar"><span>probe.py</span></div>
+                <pre><code id="probeCode" class="code-font"></code></pre>
+              </div>
+              <p class="probe-look-for"><strong id="probeLookForLabel">What to observe:</strong> <span id="probeLookFor"></span></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-footer">
+          <button type="button" class="btn btn-outline btn-sm" id="boardBackBtn" onclick="goToStep('intake')">← Edit code</button>
+          <button type="button" class="btn btn-primary btn-sm" id="boardNextBtn" onclick="goToStep('chat')">Continue to chat →</button>
+        </div>
+      </section>
+
+      <!-- Dialogue History -->
+      <section class="panel chat-panel" aria-labelledby="chatHeading">
+        <div class="panel-head chat-head">
+          <div>
+            <p class="eyebrow" id="chatEyebrow">03 · Mentoring dialogue</p>
+            <h2 id="chatHeading" class="panel-title">Talk it through</h2>
+          </div>
+          <div class="chat-head-tools">
+            <button type="button" class="btn btn-xs btn-outline" id="chatBackBtn" onclick="goToStep('board')">← Suspects</button>
+            <span class="count-chip" id="turnsCount">0 messages</span>
+            <button id="chatToggle" type="button" class="btn btn-xs btn-outline chat-toggle panel-toggle" aria-expanded="true" aria-controls="chatBody" aria-label="Minimize chat panel">
+              <svg class="icon chat-toggle-icon panel-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 15 6-6 6 6"></path>
+              </svg>
+              <span class="chat-toggle-label panel-toggle-label" id="chatToggleLabel">Minimize</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="chatBody" class="panel-collapsible chat-collapsible">
+          <div id="chatMessages" class="chat-messages" role="log" aria-live="polite" aria-label="Conversation with the detective">
+            <div class="message message-bot">
+              <div class="message-avatar" aria-hidden="true">🕵️</div>
+              <div class="message-body">
+                <div class="message-meta"><span id="detectiveLabel">Detective</span></div>
+                <div class="message-bubble" id="welcomeBubble">
+                  <p>Welcome to <strong>Debugging Detective</strong>. I will not hand you finished code — we will gather evidence and find the root cause together.</p>
+                  <p>You are at <strong>Level 1 · Inform</strong>. Change the level or pick a suspect at any time; you stay in control of this investigation.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Reply Suggestions -->
+          <div class="quick-replies" id="quickReplies" role="group" aria-label="Quick reply suggestions">
+            <button class="quick-btn" type="button" data-msg="Can you explain what this error means in simpler words?" id="quickBtn1">Explain the error simply</button>
+            <button class="quick-btn" type="button" data-msg="What should I check first in my code?" id="quickBtn2">What to check first?</button>
+            <button class="quick-btn" type="button" data-msg="How can I test the most likely suspect locally?" id="quickBtn3">How do I test a suspect?</button>
+          </div>
+
+          <!-- Chat Input Form -->
+          <form id="chatForm" class="chat-form">
+            <label for="chatInput" class="sr-only" id="chatInputSrLabel">Ask a follow-up question</label>
+            <input type="text" id="chatInput" class="chat-input" maxlength="4000" placeholder="Ask a follow-up question or report what your probe showed…" autocomplete="off">
+            <button type="submit" id="sendBtn" class="btn btn-primary btn-send" aria-label="Send follow-up question">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m4 12 16-8-6 16-2.5-6.5Z"></path>
+                <path d="M11.5 13.5 20 4"></path>
+              </svg>
+              <span class="btn-label" id="sendBtnLabel">Send</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 3-Stage Onboarding Modal -->
+  <div id="onboardingModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="onboardingModalTitle">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow" id="onboardingEyebrow">How this works</p>
+          <h2 id="onboardingModalTitle" class="modal-title">Three-stage onboarding journey</h2>
+        </div>
+        <button id="closeOnboardingBtn" class="modal-close" type="button" aria-label="Close onboarding modal">&times;</button>
+      </div>
+
+      <div class="onboarding-tabs" role="tablist" aria-label="Onboarding stages">
+        <button class="tab-btn active" type="button" data-tab="stage1" role="tab" aria-selected="true" aria-controls="stage1Content" id="tabStage1">1 · System does it</button>
+        <button class="tab-btn" type="button" data-tab="stage2" role="tab" aria-selected="false" aria-controls="stage2Content" id="tabStage2" tabindex="-1">2 · Co-pilot</button>
+        <button class="tab-btn" type="button" data-tab="stage3" role="tab" aria-selected="false" aria-controls="stage3Content" id="tabStage3" tabindex="-1">3 · You do it</button>
+      </div>
+
+      <div class="modal-body" id="onboardingBody">
+        <div id="stage1Content" class="onboarding-stage active" role="tabpanel" aria-labelledby="tabStage1">
+          <span class="stage-badge" id="stg1Badge">Stage 1 · Demonstration</span>
+          <h3 id="stg1Title">See how the detective works</h3>
+          <p id="stg1Desc">The mentor investigates without touching your code. It reads the traceback, proposes suspects, and hands you one small probe that isolates the cause.</p>
+          <div class="stage-preview-card">
+            <span class="preview-tag" id="stg1PreviewTag">Case example · list index out of range</span>
+            <pre dir="ltr"><code class="code-font">items = [10, 20, 30]
+for i in range(len(items) + 1):
+    print(items[i])</code></pre>
+            <p id="stg1Action"><strong>System action:</strong> notices that <code>range(len(items) + 1)</code> tries to reach index 3 of a three-item list, then asks you to inspect <code>len(items)</code>.</p>
+          </div>
+          <p class="stage-footer-note" id="stg1Note"><strong>Best for Omar</strong> (novice), who needs a clear visual model before debugging alone.</p>
+        </div>
+
+        <div id="stage2Content" class="onboarding-stage hidden" role="tabpanel" aria-labelledby="tabStage2">
+          <span class="stage-badge" id="stg2Badge">Stage 2 · Guided practice</span>
+          <h3 id="stg2Title">Debug your first case with Socratic guidance</h3>
+          <p id="stg2Desc">Paste your own error. The detective outlines suspects and asks which one fits your evidence. Raise the assistance level only when you decide you need it.</p>
+          <div class="stage-preview-card">
+            <span class="preview-tag" id="stg2PreviewTag">Co-pilot flow</span>
+            <ol class="preview-steps" id="stg2Steps">
+              <li>You select a suspect hypothesis card.</li>
+              <li>The detective suggests a one-line probe such as <code>print(f"len={len(items)}, i={i}")</code>.</li>
+              <li>You run it, report back, and name the root cause yourself.</li>
+            </ol>
+          </div>
+          <p class="stage-footer-note" id="stg2Note"><strong>Best for Maya</strong> (typical), who knows syntax but wants structure for runtime errors.</p>
+        </div>
+
+        <div id="stage3Content" class="onboarding-stage hidden" role="tabpanel" aria-labelledby="tabStage3">
+          <span class="stage-badge" id="stg3Badge">Stage 3 · Autonomous mastery</span>
+          <h3 id="stg3Title">Run the investigation yourself</h3>
+          <p id="stg3Desc">You drive. The detective waits to be consulted, offering probes on request. Need structure? Switch to Level 3. Stuck or misled? Export an instructor handover in one click.</p>
+          <div class="stage-preview-card">
+            <span class="preview-tag" id="stg3PreviewTag">Autonomous mode</span>
+            <p id="stg3ModeText">Work in your IDE and use the detective as a peer consultant, not an answer machine.</p>
+          </div>
+          <p class="stage-footer-note" id="stg3Note"><strong>Best for Daniel</strong> (advanced), who wants fast validation of subtle logic hypotheses.</p>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="loadStage1ExampleBtn" class="btn btn-primary" type="button">Try the stage 1 sample case</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Handover Modal -->
+  <div id="handoverModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="handoverModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow" id="handoverEyebrow">Escalation</p>
+          <h2 id="handoverModalTitle" class="modal-title">Instructor handover package</h2>
+        </div>
+        <button id="closeHandoverBtn" class="modal-close" type="button" aria-label="Close handover modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-lede" id="handoverLede">Stuck, or think the guidance is misleading? Package this session for your instructor or TA. Nothing is sent automatically — you copy it and share it yourself.</p>
+        <dl class="handover-summary" id="handoverSummary">
+          <!-- Populated by JS -->
+        </dl>
+        <div class="field">
+          <label for="handoverNotes" class="field-label" id="handoverNotesLabel">What are you confused about?</label>
+          <textarea id="handoverNotes" class="textarea" rows="3" maxlength="4000" placeholder="e.g., I ran the diagnostic print probe but still do not understand why the loop index exceeds the list size."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="copyHandoverBtn" class="btn btn-primary" type="button">Copy full package</button>
+        <button id="cancelHandoverBtn" class="btn btn-outline" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Dialog -->
+  <div id="confirmModal" class="modal-overlay hidden" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2 id="confirmTitle" class="modal-title">Are you sure?</h2>
+        <button id="confirmCloseBtn" class="modal-close" type="button" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" class="modal-lede"></p>
+      </div>
+      <div class="modal-footer">
+        <button id="confirmCancelBtn" class="btn btn-outline" type="button" data-autofocus>Cancel</button>
+        <button id="confirmOkBtn" class="btn btn-primary" type="button">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast region -->
+  <div id="toastRegion" class="toast-region" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=8"></script>
+</body>
+</html>

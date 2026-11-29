@@ -1,0 +1,258 @@
+{
+  "json_valid": true,
+  "total_cases": 40,
+  "category_counts": {
+    "syntax": 10,
+    "runtime": 12,
+    "logic": 12,
+    "insufficient_context": 6
+  },
+  "structure_passed": true,
+  "execution_passed": 40,
+  "execution_failed": 0,
+  "execution_skipped": 0,
+  "manual_review_required": 40,
+  "errors": [],
+  "case_details": [
+    {
+      "case_id": "DD001",
+      "problem_type": "syntax",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "case_id": "DD002",
+      "problem_type": "syntax",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "case_id": "DD003",
+      "problem_type": "syntax",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "case_id": "DD004",
+      "problem_type": "syntax",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "case_id": "DD005",
+      "problem_type": "syntax",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "case_id": "DD006",
+      "problem_type": "syntax",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "case_id": "DD007",
+      "problem_type": "syntax",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "case_id": "DD008",
+      "problem_type": "syntax",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "case_id": "DD009",
+      "problem_type": "syntax",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "case_id": "DD010",
+      "problem_type": "syntax",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "case_id": "DD011",
+      "problem_type": "runtime",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "case_id": "DD012",
+      "problem_type": "runtime",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "case_id": "DD013",
+      "problem_type": "runtime",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "case_id": "DD014",
+      "problem_type": "runtime",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "case_id": "DD015",
+      "problem_type": "runtime",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "case_id": "DD016",
+      "problem_type": "runtime",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "case_id": "DD017",
+      "problem_type": "runtime",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "case_id": "DD018",
+      "problem_type": "runtime",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "case_id": "DD019",
+      "problem_type": "runtime",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "case_id": "DD020",
+      "problem_type": "runtime",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "case_id": "DD021",
+      "problem_type": "runtime",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "case_id": "DD022",
+      "problem_type": "runtime",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "case_id": "DD023",
+      "problem_type": "logic",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "case_id": "DD024",
+      "problem_type": "logic",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "case_id": "DD025",
+      "problem_type": "logic",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "case_id": "DD026",
+      "problem_type": "logic",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "case_id": "DD027",
+      "problem_type": "logic",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "case_id": "DD028",
+      "problem_type": "logic",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "case_id": "DD029",
+      "problem_type": "logic",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "case_id": "DD030",
+      "problem_type": "logic",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "case_id": "DD031",
+      "problem_type": "logic",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "case_id": "DD032",
+      "problem_type": "logic",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "case_id": "DD033",
+      "problem_type": "logic",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "case_id": "DD034",
+      "problem_type": "logic",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "case_id": "DD035",
+      "problem_type": "insufficient_context",
+      "status": "PASS (METADATA VERIFIED)",
+      "details": ""
+    },
+    {
+      "case_id": "DD036",
+      "problem_type": "insufficient_context",
+      "status": "PASS (METADATA VERIFIED)",
+      "details": ""
+    },
+    {
+      "case_id": "DD037",
+      "problem_type": "insufficient_context",
+      "status": "PASS (METADATA VERIFIED)",
+      "details": ""
+    },
+    {
+      "case_id": "DD038",
+      "problem_type": "insufficient_context",
+      "status": "PASS (METADATA VERIFIED)",
+      "details": ""
+    },
+    {
+      "case_id": "DD039",
+      "problem_type": "insufficient_context",
+      "status": "PASS (METADATA VERIFIED)",
+      "details": ""
+    },
+    {
+      "case_id": "DD040",
+      "problem_type": "insufficient_context",
+      "status": "PASS (METADATA VERIFIED)",
+      "details": ""
+    }
+  ]
+}
