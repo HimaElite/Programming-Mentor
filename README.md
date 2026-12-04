@@ -29,6 +29,12 @@
   - **Level 4 (Override):** Solution code revealed upon explicit demand with explanation checks.
 - **Three-Stage Onboarding:** (1) System Does It, (2) Co-Pilot, (3) User Does It.
 - **Instructor Handover:** One-click export of session context and student notes for teacher escalation.
+- **Bilingual & Accessible UI:** 3-step focused workflow, Light/Dark mode, English & Arabic (`RTL`), and collapsible panel minimize bars.
+
+### 🚫 What This System Does NOT Do
+- **Does not execute student code on the server:** All diagnostic probes are safe `print()` snippets meant to be run locally by the student.
+- **Does not write homework or full assignments from scratch:** At Levels 1–3, it refuses direct solution requests and guides via hypotheses and Socratic questions instead.
+- **Does not support non-Python languages or persistent user accounts:** It specializes in Python debugging within the active browser session and stores no server-side student database.
 
 ---
 

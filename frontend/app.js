@@ -194,8 +194,20 @@ function setupEventListeners() {
   if (probeToggleBtn) probeToggleBtn.addEventListener("click", toggleProbe);
   if (chatToggle) chatToggle.addEventListener("click", toggleChat);
 
-  levelButtons.forEach((btn) => {
+  levelButtons.forEach((btn, idx) => {
     btn.addEventListener("click", () => handleLevelClick(Number(btn.dataset.level)));
+    btn.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      const dir = currentLanguage === "ar"
+        ? (event.key === "ArrowLeft" ? 1 : -1)
+        : (event.key === "ArrowRight" ? 1 : -1);
+      const next = levelButtons[(idx + dir + levelButtons.length) % levelButtons.length];
+      if (next) {
+        next.focus();
+        handleLevelClick(Number(next.dataset.level));
+      }
+    });
   });
 
   codeInput.addEventListener("input", () => {

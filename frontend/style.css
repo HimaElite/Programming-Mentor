@@ -2827,7 +2827,18 @@ body {
   border-top: 1px solid var(--rule);
 }
 
-/* Dark Mode for Stepper */
+/* Dark Mode for Stepper & Accessible Primary Button Contrast (WCAG AA 5.06:1) */
+[data-theme="dark"] .btn-primary {
+  background: #c73e2c;
+  border-color: #c73e2c;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .btn-primary:hover:not(:disabled) {
+  background: #a63222;
+  border-color: #a63222;
+}
+
 [data-theme="dark"] .step-tab,
 [data-theme="dark"] .stepper-level-quick {
   background: #131e38;
@@ -2835,9 +2846,10 @@ body {
   color: var(--ink-soft);
 }
 
-[data-theme="dark"] .step-tab.active {
-  background: var(--crimson);
-  border-color: var(--crimson);
+[data-theme="dark"] .step-tab.active,
+[data-theme="dark"] .quick-lvl-btn.active {
+  background: #c73e2c;
+  border-color: #c73e2c;
   color: #fff;
 }
 

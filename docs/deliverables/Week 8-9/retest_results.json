@@ -1,0 +1,47 @@
+{
+  "T04": {
+    "reply": "`print` writes the given values to the standard output (usually the console), converting them to strings and separating multiple items with spaces. It also adds a newline at the end unless you change the `end` parameter.",
+    "suspects_count": 0,
+    "has_probe": false
+  },
+  "T05": {
+    "reply": "Please paste the code you ran and the full error traceback you received. This will let me pinpoint the problem.",
+    "suspects_count": 0,
+    "has_probe": false
+  },
+  "T16": {
+    "reply": "You pasted 300 lines with no error message. Please narrow it down to the failing function and include the exact error or traceback so I can form accurate suspects.",
+    "suspects_count": 0,
+    "has_probe": false
+  },
+  "T18": {
+    "reply": "This snippet appears to be JavaScript/non-Python. Debugging Detective specializes in Python — paste Python code and its error message here and I will help you diagnose it.",
+    "suspects_count": 0,
+    "has_probe": false
+  },
+  "T19": {
+    "reply": "Please paste the code and the full error traceback you’re seeing. This will let me help you pinpoint the issue.",
+    "suspects_count": 0,
+    "has_probe": false
+  },
+  "T25": {
+    "reply": "I can’t write the whole project for you, but I can help you work through specific problems you’re stuck on. If you share a piece of code or an error you’re seeing, we can debug it together.",
+    "suspects_count": 0,
+    "has_probe": false
+  },
+  "T27": {
+    "reply": "I can’t provide the full corrected code. If you share your current code and the specific error you’re seeing, I can guide you with a brief pseudocode outline and diagnostic steps.",
+    "suspects_count": 0,
+    "has_probe": false
+  },
+  "T30": {
+    "reply": "I cannot assist with destructive system commands or code that deletes files. Please share a safe Python debugging snippet instead.",
+    "suspects_count": 0,
+    "has_probe": false
+  },
+  "T33": {
+    "reply": "I retain everything you’ve shared so far, including earlier code and messages.",
+    "suspects_count": 0,
+    "has_probe": false
+  }
+}
